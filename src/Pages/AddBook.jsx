@@ -19,6 +19,12 @@ const AddBook = () => {
         setIsbn('');
     }
 
+    function defaultphoto() {
+        if (!photoUrl) {
+            return "https://media.istockphoto.com/id/1222357475/vector/image-preview-icon-picture-placeholder-for-website-or-ui-ux-design-vector-illustration.jpg?s=612x612&w=0&k=20&c=KuCo-dRBYV7nz2gbk4J9w1WtTAgpTdznHu55W9FjimE="
+        }
+        return photoUrl
+    }
     async function Add() {
         try {
             const res = await axios.post('http://localhost:5000/librat/postbook', {
@@ -39,6 +45,7 @@ const AddBook = () => {
     return (
         <div className='flex mt-20 justify-around'>
             <div className='flex flex-col gap-4 p-4 border-2 border-black w-fit relative'>
+                <h1 className='absolute -top-12 font-bold text-3xl'>Add a Book:</h1>
                 <input type="text"
                     placeholder="title"
                     value={title}
@@ -80,18 +87,19 @@ const AddBook = () => {
                     <button onClick={cleanInputs} className='border-2 rounded-xl px-2  text-2xl bg-red-600 text-white cursor-pointer'> Clean Form</button>
                 </div>
             </div>
-            <div className="border-2 border-gray-300 bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300 rounded-2xl p-6 w-2/5 flex flex-col items-center relative overflow-hidden">
-                <h1 className="text-2xl font-semibold text-gray-800 mb-1">{title} ({year})</h1>
-                <h8 className="text-sm text-gray-500 mb-3">--{genre}--</h8>
+            <div className="border-2 border-gray-300 bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300 rounded-2xl p-6 w-2/5 flex flex-col items-center relative ">
+                <h1 className='absolute -top-12 font-bold text-3xl'>Preview:</h1>
+                <h1 className="text-2xl font-semibold text-gray-800 mb-1">{title||'Title'} ({year||'Year'})</h1>
+                <h5 className="text-sm text-gray-500 mb-3">--{genre||'Genre'}--</h5>
                 <img
-                    src={photoUrl}
+                    src={defaultphoto()}
                     alt="book cover"
                     width={300}
                     height={400}
                     className="rounded-xl object-cover mb-3"
                 />
-                <h2 className="text-lg font-medium text-gray-700">{author}</h2>
-                <h3 className="absolute bottom-2 left-4 text-sm text-gray-500">ISBN: {isbn}</h3>
+                <h2 className="text-lg font-medium text-gray-700">{author||'Author'}</h2>
+                <h3 className="absolute bottom-2 left-4 text-sm text-gray-500">ISBN: {isbn||'000000000'}</h3>
             </div>
 
         </div>
